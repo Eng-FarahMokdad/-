@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="red_piece_1">
+    <static>false</static>
+    <link name="piece_link">
+      <!-- باقي الكود يبقى كما هو تماماً بدون أي تغيير -->
+      <inertial>
+        <mass>0.05</mass>
+        <inertia>
+          <ixx>0.0001</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>0.0001</iyy>
+          <iyz>0.0</iyz>
+          <izz>0.0001</izz>
+        </inertia>
+      </inertial>
+      
+      <!-- الإطار الخارجي (أبيض) -->
+      <visual name="white_frame_visual">
+        <geometry>
+          <box>
+            <size>0.05 0.05 0.01</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>1.0 1.0 1.0 1.0</ambient>
+          <diffuse>1.0 1.0 1.0 1.0</diffuse>
+        </material>
+      </visual>
+
+      <!-- القلب الداخلي (أحمر) فوقه مباشرة -->
+      <visual name="red_core_visual">
+        <pose>0 0 0.001 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.035 0.035 0.012</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.9 0.1 0.1 1.0</ambient>
+          <diffuse>0.9 0.1 0.1 1.0</diffuse>
+        </material>
+      </visual>
+
+      <!-- التصادم والفيزياء لضمان عمل الشفط بامتياز -->
+      <collision name="piece_collision">
+        <geometry>
+          <box>
+            <size>0.05 0.05 0.01</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.2</mu>
+              <mu2>1.2</mu2>
+              <slip1>0.0</slip1>
+              <slip2>0.0</slip2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <kp>100000.0</kp>
+              <kd>1.0</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: arm_4dof_description
+    relative_path: urdf/arm_4dof.urdf
+  srdf:
+    relative_path: config/arm_4dof_puzzle.srdf
+  package_settings:
+    author_name: hazemhamza4
+    author_email: hazemrobotics003@gmail.com
+    generated_timestamp: 1794253257
