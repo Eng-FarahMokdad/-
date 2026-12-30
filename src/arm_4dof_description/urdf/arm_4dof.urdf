@@ -70,7 +70,7 @@
     <child link="link_2"/>
     <origin xyz="0 0 0.1" rpy="0 0.4 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="1.0"/>
+    <limit lower="-1.57" upper="1.57" effort="10.0" velocity="1.0"/> <!-- يدور بمقدار 90 درجة اي 180 !-->
     <dynamics damping="50.0" friction="20.0"/>
   </joint>
 
@@ -92,7 +92,7 @@
       </geometry>
     </collision>
     <inertial>
-      <mass value="0.4"/>
+      <mass value="0.4"/> <!-- 400 g !-->
       <inertia ixx="0.0008" ixy="0" ixz="0" iyy="0.0008" iyz="0" izz="0.0001"/>
     </inertial>
   </link>
@@ -101,7 +101,7 @@
   <joint name="joint_3" type="revolute">
     <parent link="link_2"/>
     <child link="link_3"/>
-    <origin xyz="0 0 0.15" rpy="0 0.8 0"/>
+    <origin xyz="0 0 0.15" rpy="0 0.8 0"/> <!-- يعني المفصل مائل بمقدار degree 45.8 !-->
     <axis xyz="0 1 0"/>
     <limit lower="-1.57" upper="1.57" effort="10.0" velocity="1.0"/>
     <dynamics damping="50.0" friction="20.0"/>
@@ -206,7 +206,7 @@
   <!-- ros2_control Configuration for Gazebo -->
   <ros2_control name="GazeboSystem" type="system">
     <hardware>
-      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin> <!-- not real hardware !-->
     </hardware>
     <joint name="joint_1">
       <command_interface name="position">
@@ -247,7 +247,7 @@
     <sensor type="camera" name="eye_in_hand_camera">
       <update_rate>30.0</update_rate>
       <camera name="head">
-        <horizontal_fov>1.3962634</horizontal_fov>
+        <horizontal_fov>1.3962634</horizontal_fov> <!-- 80 Degree !-->
         <image>
           <width>640</width>
           <height>480</height>
@@ -261,8 +261,8 @@
       <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
         <ros>
           <namespace>/</namespace>
-          <argument>image_raw:=/eye_in_hand_camera/image_raw</argument>
-          <argument>camera_info:=/eye_in_hand_camera/camera_info</argument>
+          <argument>image_raw:=/eye_in_hand_camera/image_raw</argument> <!-- الصورة الخام !-->
+          <argument>camera_info:=/eye_in_hand_camera/camera_info</argument>   <!-- معايرة الكاميرة !-->
         </ros>
         <frame_name>camera_link_optical</frame_name>
       </plugin>

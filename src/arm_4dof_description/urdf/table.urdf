@@ -6,7 +6,7 @@
       <geometry>
         <box size="0.3 0.3 0.05"/>
       </geometry>
-      <material name="wood">
+      <material name="wood"> <!-- اسم القطعة البصرية !-->
         <color rgba="0.6 0.4 0.2 1.0"/>
       </material>
     </visual>

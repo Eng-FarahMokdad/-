@@ -1,9 +1,9 @@
 build/
 install/
 log/
+*.pyc
 __pycache__/
-*.py[cod]
-*.egg-info/
+*.bag
+*.db3
+*.mcap
 .DS_Store
-*.swp
-*~
